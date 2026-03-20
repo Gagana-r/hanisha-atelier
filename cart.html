@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | HaNiSha Atelier</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <a href="index.html">
+      <span class="brand-ha">HaNiSha</span>
+      <span class="brand-atelier">Atelier</span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="clothing.html">Clothing</a></li>
+    <li><a href="jewellery.html">Jewellery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <a href="wishlist.html"><i class="fa-regular fa-heart"></i></a>
+    <a href="cart.html"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" id="cartCount">0</span></a>
+    <a href="login.html"><i class="fa-regular fa-user"></i></a>
+  </div>
+</nav>
+
+<section class="cart-section">
+  <h1>Shopping Cart</h1>
+  <div style="display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;">
+    <div id="cartItems"></div>
+    <div style="background:white;padding:30px;border:1px solid #e8d5b0;position:sticky;top:100px;">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:20px;">Order Summary</h3>
+      <div style="display:flex;justify-content:space-between;margin-bottom:15px;font-size:14px;color:#5a3e3e;">
+        <span>Subtotal</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:15px;font-size:14px;color:#5a3e3e;">
+        <span>Shipping</span>
+        <span style="color:#b76e79;">Free</span>
+      </div>
+      <div style="border-top:1px solid #e8d5b0;padding-top:15px;display:flex;justify-content:space-between;font-size:16px;font-weight:500;margin-bottom:25px;">
+        <span>Total</span>
+        <span id="cartTotal2">₹0</span>
+      </div>
+      <button class="btn-primary" style="width:100%;text-align:center;" onclick="alert('Proceeding to checkout! Thank you for shopping with HaNiSha Atelier ✨')">Proceed to Checkout</button>
+      <a href="shop.html" style="display:block;text-align:center;margin-top:15px;font-size:12px;color:#8a7070;letter-spacing:1px;">Continue Shopping</a>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const cartTotal2 = document.getElementById('cartTotal2');
+    if (cartTotal2) cartTotal2.textContent = `₹${total.toLocaleString()}`;
+  });
+</script>
+</body>
+</html>
